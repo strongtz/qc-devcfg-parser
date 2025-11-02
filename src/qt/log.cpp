@@ -27,7 +27,7 @@ void Log::OnMenuSaveClick(){
 	if(!file.exec())return;
 	auto files=file.selectedFiles();
 	if(files.length()!=1)return;
-	QFile f=QFile(files.at(0));
+	QFile f(files.at(0));
 	if(!f.open(QIODevice::WriteOnly|QIODevice::Text)){
 		reason=QString(_("Open file %1 failed: %2"))
 			.arg(files.at(0),f.errorString());

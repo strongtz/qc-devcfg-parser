@@ -3,6 +3,7 @@
 //
 
 // TODO: implement struct viewer
+#include<algorithm>
 #include<QHeaderView>
 #include<QHBoxLayout>
 #include"struct.h"
@@ -67,7 +68,7 @@ StructViewer::StructViewer(devcfg_prop*prop,QWidget*parent):QDialog(parent){
 
 StructViewer::~StructViewer(){
 	language_del_callback(RetranslateCallback,this);
-	std::remove(instances.begin(),instances.end(),this);
+	instances.erase(std::remove(instances.begin(),instances.end(),this),instances.end());
 }
 
 StructViewer*StructViewer::ShowStructViewer(devcfg_prop*prop,QWidget*parent){

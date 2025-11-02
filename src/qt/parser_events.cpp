@@ -14,17 +14,17 @@
 #include"struct.h"
 
 void DevcfgParser::SetupGUIEvents(){
-	connect(menu_open,&QAction::triggered,this,qOverload<>(&DevcfgParser::OnMenuOpenClick));
-	connect(menu_close,&QAction::triggered,this,qOverload<>(&DevcfgParser::OnMenuCloseClick));
-	connect(menu_reload,&QAction::triggered,this,qOverload<>(&DevcfgParser::OnMenuReloadClick));
-	connect(menu_log,&QAction::triggered,this,qOverload<>(&DevcfgParser::OnMenuLogClick));
-	connect(menu_about,&QAction::triggered,this,qOverload<>(&DevcfgParser::OnMenuAboutClick));
-	connect(tree,&QTreeWidget::itemClicked,this,qOverload<QTreeWidgetItem*,int>(&DevcfgParser::OnTreeItemClick));
-	connect(sel_view,&QComboBox::currentIndexChanged,this,qOverload<int>(&DevcfgParser::OnViewItemChanged));
-	connect(btn_struct,&QPushButton::clicked,this,qOverload<>(&DevcfgParser::OnBtnStructViewClick));
-	connect(btn_save_text,&QPushButton::clicked,this,qOverload<>(&DevcfgParser::OnBtnSaveTextClick));
-	connect(btn_save_bin,&QPushButton::clicked,this,qOverload<>(&DevcfgParser::OnBtnSaveBinaryClick));
-	connect(btn_copy,&QPushButton::clicked,this,qOverload<>(&DevcfgParser::OnBtnCopyClick));
+	connect(menu_open,SIGNAL(triggered()),this,SLOT(OnMenuOpenClick()));
+	connect(menu_close,SIGNAL(triggered()),this,SLOT(OnMenuCloseClick()));
+	connect(menu_reload,SIGNAL(triggered()),this,SLOT(OnMenuReloadClick()));
+	connect(menu_log,SIGNAL(triggered()),this,SLOT(OnMenuLogClick()));
+	connect(menu_about,SIGNAL(triggered()),this,SLOT(OnMenuAboutClick()));
+	connect(tree,SIGNAL(itemClicked(QTreeWidgetItem*,int)),this,SLOT(OnTreeItemClick(QTreeWidgetItem*,int)));
+	connect(sel_view,SIGNAL(currentIndexChanged(int)),this,SLOT(OnViewItemChanged(int)));
+	connect(btn_struct,SIGNAL(clicked()),this,SLOT(OnBtnStructViewClick()));
+	connect(btn_save_text,SIGNAL(clicked()),this,SLOT(OnBtnSaveTextClick()));
+	connect(btn_save_bin,SIGNAL(clicked()),this,SLOT(OnBtnSaveBinaryClick()));
+	connect(btn_copy,SIGNAL(clicked()),this,SLOT(OnBtnCopyClick()));
 }
 
 void DevcfgParser::OnMenuOpenClick(){

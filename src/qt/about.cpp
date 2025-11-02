@@ -5,6 +5,7 @@
 #include"about.h"
 #include"language.h"
 #include<QDesktopServices>
+#include<QUrl>
 
 void About::Retranslate(){
         setWindowTitle(_("About"));
@@ -33,8 +34,8 @@ void About::OnOpenClick(){
 }
 
 void About::SetupGUIEvents(){
-        connect(btn_open,&QAbstractButton::clicked,this,qOverload<>(&About::OnOpenClick));
-        connect(btn_buttons,&QDialogButtonBox::rejected,this,qOverload<>(&QDialog::reject));
+        connect(btn_open,SIGNAL(clicked()),this,SLOT(OnOpenClick()));
+        connect(btn_buttons,SIGNAL(rejected()),this,SLOT(reject()));
 }
 
 void About::SetupGUIWidgets(){
